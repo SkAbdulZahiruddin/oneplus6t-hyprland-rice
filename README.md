@@ -9,21 +9,7 @@
 
 *A modern, battery-efficient, touch-optimized **Hyprland + Waybar + Hyprlock** rice configured specifically for **Linux on Mobile (OnePlus 6T / Qualcomm SDM845 / postmarketOS / Kupfer Linux)**.*
 
-[Features](#-key-features) • [Screenshots](#-screenshots) • [Keybindings](#-keyboard-shortcuts--combos) • [Installation](#-installation) • [Mobile Optimizations](#-mobile--hardware-optimizations)
-
-</div>
-
----
-
-## 📸 Screenshots
-
-<div align="center">
-
-### 🌟 Desktop & High-DPI Waybar (60px Rounded Pill Layout)
-![Waybar Preview](screenshots/waybar_preview.jpeg)
-
-### 📱 Full Interface Overview
-![Desktop Preview](screenshots/desktop_preview.jpeg)
+[Features](#-key-features) • [Keybindings](#-keyboard-shortcuts--combos) • [Installation](#-installation) • [Mobile Optimizations](#-mobile--hardware-optimizations)
 
 </div>
 
@@ -96,7 +82,6 @@
 ├── wofi/                  # Wofi launcher styling & configuration
 ├── foot/                  # Foot terminal Catppuccin configuration
 ├── mako/                  # Mako notification daemon configuration
-├── screenshots/           # UI previews & screenshot gallery
 └── install.sh             # 1-Click automated installation script
 ```
 
@@ -106,7 +91,7 @@
 
 ### 1. Clone the repository:
 ```bash
-git clone https://github.com/SkAbdulZahiruddin/<REPO_NAME>.git ~/rice
+git clone https://github.com/SkAbdulZahiruddin/oneplus6t-hyprland-rice.git ~/rice
 cd ~/rice
 ```
 
@@ -124,14 +109,6 @@ hyprctl reload
 ---
 
 ## 🔧 Mobile & Hardware Optimizations
-
-### Qualcomm Snapdragon 845 (OnePlus 6T) Bluetooth Reset
-If the serial bus crashes upon cold reboot, rebind the `qcom_geni_serial` platform driver:
-```bash
-echo 898000.serial | sudo tee /sys/bus/platform/drivers/qcom_geni_serial/unbind
-echo 898000.serial | sudo tee /sys/bus/platform/drivers/qcom_geni_serial/bind
-sudo systemctl restart bootmac-bluetooth.service bluetooth.service
-```
 
 ### Display Orientation & Touch Calibration
 The OnePlus 6T DSI panel is natively portrait with landscape framebuffer. In `hypr/hyprland.lua`:
