@@ -19,7 +19,7 @@ echo -e "${BLUE}=====================================================${NC}"
 
 # Check if running on Arch Linux / pacman system
 if command -v pacman >/dev/null 2>&1; then
-    echo -e "${YELLOW}[1/5] Installing core dependencies via pacman...${NC}"
+    echo -e "${YELLOW}[1/6] Installing core dependencies via pacman...${NC}"
     sudo pacman -S --needed --noconfirm \
         hyprland \
         hyprlock \
@@ -38,9 +38,31 @@ if command -v pacman >/dev/null 2>&1; then
         ttf-jetbrains-mono-nerd \
         noto-fonts \
         xdg-desktop-portal-hyprland
+
+    # Install wvkbd-deskintl on-screen virtual keyboard
+    if ! command -v wvkbd-deskintl >/dev/null 2>&1; then
+        echo -e "${YELLOW}[2/6] Installing wvkbd-deskintl virtual keyboard...${NC}"
+        if pacman -Si wvkbd >/dev/null 2>&1; then
+            sudo pacman -S --needed --noconfirm wvkbd
+        elif command -v yay >/dev/null 2>&1; then
+            yay -S --needed --noconfirm wvkbd
+        elif command -v paru >/dev/null 2>&1; then
+            paru -S --needed --noconfirm wvkbd
+        else
+            echo -e "${YELLOW}Building wvkbd from source...${NC}"
+            sudo pacman -S --needed --noconfirm base-devel wayland wayland-protocols cairo pango libxkbcommon
+            TEMP_WVKBD=$(mktemp -d)
+            git clone https://github.com/jjsullivan5196/wvkbd "$TEMP_WVKBD"
+            make -C "$TEMP_WVKBD"
+            sudo make -C "$TEMP_WVKBD" install
+            rm -rf "$TEMP_WVKBD"
+        fi
+    else
+        echo -e "${GREEN}[2/6] wvkbd-deskintl is already installed.${NC}"
+    fi
 fi
 
-echo -e "${YELLOW}[2/5] Creating configuration directories...${NC}"
+echo -e "${YELLOW}[3/6] Creating configuration directories...${NC}"
 mkdir -p "$HOME/.config/hypr"
 mkdir -p "$HOME/.config/waybar"
 mkdir -p "$HOME/.config/wofi"
@@ -49,7 +71,7 @@ mkdir -p "$HOME/.config/mako"
 mkdir -p "$HOME/bin/rofi-menus"
 mkdir -p "$HOME/Pictures/Wallpapers"
 
-echo -e "${YELLOW}[3/5] Deploying dotfiles & configurations...${NC}"
+echo -e "${YELLOW}[4/6] Deploying dotfiles & configurations...${NC}"
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 # Deploy config files
@@ -70,12 +92,12 @@ chmod +x "$HOME/bin/rofi-menus/"*.sh 2>/dev/null || true
 cp -f "$SCRIPT_DIR/hypr/wallpaper.jpg" "$HOME/Pictures/Wallpapers/catppuccin-leaves.jpg" 2>/dev/null || true
 cp -f "$SCRIPT_DIR/hypr/wallpaper.jpg" "$HOME/.config/hypr/wallpaper.jpg" 2>/dev/null || true
 
-echo -e "${YELLOW}[4/5] Compiling & Optimizing Waybar (0% Idle CPU)...${NC}"
+echo -e "${YELLOW}[5/6] Compiling & Optimizing Waybar (0% Idle CPU)...${NC}"
 if [ -f "$HOME/.config/waybar/compile_waybar.py" ]; then
     python3 "$HOME/.config/waybar/compile_waybar.py" || true
 fi
 
-echo -e "${YELLOW}[5/5] Ensuring PATH contains ~/bin...${NC}"
+echo -e "${YELLOW}[6/6] Ensuring PATH contains ~/bin...${NC}"
 if ! grep -q 'export PATH="$HOME/bin:$PATH"' "$HOME/.bashrc" 2>/dev/null; then
     echo 'export PATH="$HOME/bin:$PATH"' >> "$HOME/.bashrc"
 fi
