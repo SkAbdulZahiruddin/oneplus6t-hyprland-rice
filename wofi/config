@@ -1,0 +1,14 @@
+width=90%
+height=50%
+location=center
+show=drun
+prompt=Search Apps...
+filter_rate=100
+allow_markup=true
+no_actions=true
+halign=fill
+orientation=vertical
+content_type=application/x-desktop
+insensitive=true
+image_size=32
+normal_window=true
